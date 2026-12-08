@@ -777,6 +777,10 @@
       button.style.left = `${Math.round(config.uiPos.fx * Math.max(0, cw.width - size))}px`;
       button.style.top = `${Math.round(config.uiPos.fy * Math.max(0, cw.height - size))}px`;
       button.style.right = "auto";
+    } else {
+      button.style.left = "";
+      button.style.top = "";
+      button.style.right = "";
     }
     positionPanel(container, button, panel);
   }
@@ -1316,6 +1320,8 @@
       // storage denied
     }
     syncPanel();
+    const board = findBoard();
+    if (board?.parentElement) applyUiPosition(board.parentElement);
     globalThis.__kibitzDriver?.refresh?.();
   }
 
