@@ -119,10 +119,20 @@
   <footer class="foot">
     <span id="version">Kibitz</span>
     <div class="foot-actions">
+      <button type="button" class="foot-btn" id="reset-settings">Reset settings</button>
       <button type="button" class="foot-btn" id="copy-fen" disabled>Copy FEN</button>
       <a id="open-analysis" href="https://lichess.org/analysis" target="_blank" rel="noreferrer">Open analysis</a>
     </div>
   </footer>
+
+  <dialog class="confirm-dialog" id="reset-dialog" aria-labelledby="reset-dialog-title" aria-describedby="reset-dialog-desc">
+    <h2 id="reset-dialog-title">Reset settings?</h2>
+    <p class="confirm-copy" id="reset-dialog-desc">This will restore all Kibitz settings to their defaults and move the K button back to its default position.</p>
+    <div class="confirm-actions">
+      <button type="button" class="confirm-btn" id="reset-cancel">Cancel</button>
+      <button type="button" class="confirm-btn danger" id="reset-confirm">Reset</button>
+    </div>
+  </dialog>
 
   <script src="popup.js"></script>
 </body>

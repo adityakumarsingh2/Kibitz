@@ -51,6 +51,10 @@
   const colorSelect = $("color");
   const opponentInput = $("opponent");
   const versionLabel = $("version");
+  const resetSettingsBtn = $("reset-settings");
+  const resetDialog = $("reset-dialog");
+  const resetCancelBtn = $("reset-cancel");
+  const resetConfirmBtn = $("reset-confirm");
   const copyFenBtn = $("copy-fen");
   const openAnalysisLink = $("open-analysis");
   const siteAccess = $("site-access");
@@ -295,6 +299,18 @@
     ensureEngine();
   }
 
+  async function resetSettings() {
+    const previousEngine = config.engine;
+    config = { ...DEFAULTS, uiPos: null };
+    notInstalledNote = "";
+    render();
+    await saveConfig();
+    if (config.engine !== previousEngine) {
+      ensuring = null;
+      ensureEngine();
+    }
+  }
+
   function permissionsApi() {
     try {
       return globalThis.chrome?.permissions ?? null;
@@ -377,6 +393,34 @@
       config.showOpponent = opponentInput.checked;
       saveConfig();
     });
+    if (resetSettingsBtn && resetDialog) {
+      resetSettingsBtn.addEventListener("click", () => {
+        if (typeof resetDialog.showModal === "function") {
+          if (!resetDialog.open) resetDialog.showModal();
+        } else {
+          resetDialog.setAttribute("open", "");
+        }
+      });
+    }
+    if (resetCancelBtn && resetDialog) {
+      resetCancelBtn.addEventListener("click", () => {
+        if (typeof resetDialog.close === "function") {
+          resetDialog.close();
+        } else {
+          resetDialog.removeAttribute("open");
+        }
+      });
+    }
+    if (resetConfirmBtn && resetDialog) {
+      resetConfirmBtn.addEventListener("click", async () => {
+        if (typeof resetDialog.close === "function") {
+          resetDialog.close();
+        } else {
+          resetDialog.removeAttribute("open");
+        }
+        await resetSettings();
+      });
+    }
     if (copyFenBtn) {
       copyFenBtn.addEventListener("click", () => {
         readActiveFen((res) => {
